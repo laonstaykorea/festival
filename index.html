@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>월별 부산 축제·행사 카드뉴스</title>
+  <title>Busan Monthly Festivals Card News (Multilingual)</title>
   <style>
     :root {
       --bg-page: #f1f5f9;
@@ -20,23 +20,59 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR",
+        "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Segoe UI", sans-serif;
       background: var(--bg-page);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 28px 16px 48px;
+      padding: 24px 16px 48px;
+    }
+
+    /* 상단 언어 선택 바 */
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-main);
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
     }
 
     header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      max-width: 600px;
     }
 
     header h1 {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 6px;
@@ -53,7 +89,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
-      max-width: 640px;
+      max-width: 680px;
       margin-bottom: 24px;
     }
 
@@ -63,7 +99,7 @@
       color: var(--text-sub);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -115,10 +151,11 @@
       cursor: not-allowed;
     }
 
-    /* 4:5 인스타그램 카드뉴스 비율 */
+    /* 4:5 카드뉴스 비율 */
     .card-stage {
       width: 100%;
       max-width: 400px;
+      min-height: 500px;
       aspect-ratio: 4 / 5;
       border-radius: 24px;
       box-shadow: var(--card-shadow);
@@ -128,7 +165,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 28px;
+      padding: 26px;
       transition: background 0.45s ease;
       user-select: none;
     }
@@ -143,7 +180,7 @@
     .progress-bars {
       display: flex;
       gap: 4px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .progress-segment {
@@ -158,7 +195,6 @@
       background: #ffffff;
     }
 
-    /* 카드 상단 메타 */
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -170,9 +206,8 @@
       backdrop-filter: blur(6px);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
     }
 
     .page-counter {
@@ -183,77 +218,92 @@
 
     /* 카드 중앙 핵심 콘텐츠 */
     .card-body {
-      my-auto: auto;
+      margin: auto 0;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 11px;
+      padding: 10px 0;
     }
 
     .card-emoji {
-      font-size: 3.4rem;
+      font-size: 3.1rem;
       line-height: 1;
       filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
     }
 
     .card-category {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       opacity: 0.88;
     }
 
     .card-title {
-      font-size: 1.75rem;
+      font-size: 1.58rem;
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.26;
       letter-spacing: -0.02em;
       word-break: keep-all;
     }
 
+    html[lang="zh-CN"] .card-title,
+    html[lang="zh-TW"] .card-title,
+    html[lang="ja"] .card-title,
+    html[lang="en"] .card-title {
+      word-break: normal;
+    }
+
     .card-desc {
-      font-size: 0.96rem;
-      line-height: 1.6;
+      font-size: 0.92rem;
+      line-height: 1.58;
       opacity: 0.94;
       word-break: keep-all;
     }
 
-    /* 카드 하단 장소·팁 박스 */
+    html[lang="zh-CN"] .card-desc,
+    html[lang="zh-TW"] .card-desc,
+    html[lang="ja"] .card-desc,
+    html[lang="en"] .card-desc {
+      word-break: normal;
+    }
+
+    /* 카드 하단 장소·시기 박스 */
     .card-footer {
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.24);
       backdrop-filter: blur(8px);
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
     }
 
     .info-row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
     }
 
     .info-label {
       font-weight: 700;
       opacity: 0.8;
-      min-width: 38px;
+      min-width: 58px;
+      flex-shrink: 0;
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       margin-top: 4px;
     }
 
     .tag {
       background: rgba(255, 255, 255, 0.16);
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
     }
 
@@ -263,7 +313,7 @@
         z-index: 10;
         width: 36px;
         height: 36px;
-        background: rgba(255, 255, 255, 0.88);
+        background: rgba(255, 255, 255, 0.9);
       }
       #prevBtn { left: 8px; }
       #nextBtn { right: 8px; }
@@ -272,186 +322,674 @@
 </head>
 <body>
 
+  <!-- 언어 선택 바 -->
+  <div class="lang-bar" id="langBar" role="tablist" aria-label="Language Selector">
+    <button class="lang-btn active" data-lang="ko">한국어</button>
+    <button class="lang-btn" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="zh-CN">简体中文</button>
+    <button class="lang-btn" data-lang="zh-TW">繁體中文</button>
+    <button class="lang-btn" data-lang="ja">日本語</button>
+  </div>
+
   <header>
-    <h1>🌊 월별 부산 대표 축제·행사</h1>
-    <p>원하는 월을 선택하거나 좌우로 넘겨 카드뉴스를 확인하세요</p>
+    <h1 id="uiTitle">🌊 월별 부산 대표 축제·행사</h1>
+    <p id="uiSubtitle">원하는 월을 선택하거나 좌우로 넘겨 카드뉴스를 확인하세요</p>
   </header>
 
   <nav class="month-filter" id="monthFilter"></nav>
 
   <main class="carousel-wrapper">
-    <button class="nav-btn" id="prevBtn" aria-label="이전 카드">‹</button>
+    <button class="nav-btn" id="prevBtn" aria-label="Previous">‹</button>
 
     <article class="card-stage theme-winter" id="cardStage">
       <div>
         <div class="progress-bars" id="progressBars"></div>
         <div class="card-top">
-          <span class="month-badge" id="cardMonth">1월</span>
+          <span class="month-badge" id="cardMonth">1월 추천</span>
           <span class="page-counter" id="pageCounter">1 / 12</span>
         </div>
       </div>
 
       <div class="card-body">
-        <div class="card-emoji" id="cardEmoji">❄️</div>
-        <div class="card-category" id="cardCategory">겨울 이색 체험</div>
+        <div class="card-emoji" id="cardEmoji">🐻‍❄️</div>
+        <div class="card-category" id="cardCategory">겨울 이색 스포츠</div>
         <h2 class="card-title" id="cardTitle">해운대 북극곰축제</h2>
-        <p class="card-desc" id="cardDesc">
-          한겨울 차가운 해운대 바다에 뛰어들어 새해 건강과 패기를 다지는 부산의 대표 겨울 이색 축제입니다.
-        </p>
+        <p class="card-desc" id="cardDesc"></p>
       </div>
 
       <div class="card-footer">
         <div class="info-row">
-          <span class="info-label">장소</span>
-          <span id="cardLocation">해운대해수욕장 일원</span>
+          <span class="info-label" id="uiLabelLocation">장소</span>
+          <span id="cardLocation"></span>
         </div>
         <div class="info-row">
-          <span class="info-label">시기</span>
-          <span id="cardPeriod">매년 1월 중순</span>
+          <span class="info-label" id="uiLabelPeriod">시기</span>
+          <span id="cardPeriod"></span>
         </div>
         <div class="tags" id="cardTags"></div>
       </div>
     </article>
 
-    <button class="nav-btn" id="nextBtn" aria-label="다음 카드">›</button>
+    <button class="nav-btn" id="nextBtn" aria-label="Next">›</button>
   </main>
 
   <script>
+    const uiStrings = {
+      ko: {
+        title: "🌊 월별 부산 대표 축제·행사",
+        subtitle: "원하는 월을 선택하거나 좌우로 넘겨 카드뉴스를 확인하세요",
+        all: "전체",
+        monthNames: ["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"],
+        monthBadge: (m) => `${m}월 추천`,
+        locationLabel: "장소",
+        periodLabel: "시기"
+      },
+      en: {
+        title: "🌊 Busan Monthly Festivals & Events",
+        subtitle: "Select a month or swipe left and right to explore",
+        all: "All",
+        monthNames: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+        monthBadge: (m) => `${["January","February","March","April","May","June","July","August","September","October","November","December"][m - 1]} Pick`,
+        locationLabel: "Venue",
+        periodLabel: "When"
+      },
+      "zh-CN": {
+        title: "🌊 釜山每月代表性庆典与活动",
+        subtitle: "选择月份或左右滑动浏览卡片资讯",
+        all: "全部",
+        monthNames: ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
+        monthBadge: (m) => `${m}月推荐`,
+        locationLabel: "地点",
+        periodLabel: "时间"
+      },
+      "zh-TW": {
+        title: "🌊 釜山每月代表性慶典與活動",
+        subtitle: "選擇月份或左右滑動瀏覽卡片資訊",
+        all: "全部",
+        monthNames: ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
+        monthBadge: (m) => `${m}月推薦`,
+        locationLabel: "地點",
+        periodLabel: "時間"
+      },
+      ja: {
+        title: "🌊 釜山（プサン）月別おすすめ祭り・イベント",
+        subtitle: "月を選ぶか左右にスワイプしてカードニュースをご覧ください",
+        all: "すべて",
+        monthNames: ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
+        monthBadge: (m) => `${m}月のおすすめ`,
+        locationLabel: "場所",
+        periodLabel: "時期"
+      }
+    };
+
     const busanEvents = [
       {
         month: 1,
         season: "winter",
         emoji: "🐻‍❄️",
-        category: "겨울 이색 스포츠",
-        title: "해운대 북극곰축제",
-        desc: "한겨울 차가운 해운대 바다에 뛰어들어 새해 건강을 기원하는 이색 겨울 축제입니다. 물놀이 대회와 다양한 해변 퍼포먼스가 함께 열립니다.",
-        location: "해운대해수욕장",
-        period: "1월 중순",
-        tags: ["#겨울바다입수", "#이색체험", "#해운대"]
+        i18n: {
+          ko: {
+            category: "겨울 이색 스포츠",
+            title: "해운대 북극곰축제",
+            desc: "한겨울 차가운 해운대 바다에 뛰어들어 새해 건강을 기원하는 이색 겨울 축제입니다. 물놀이 대회와 다양한 해변 퍼포먼스가 열립니다.",
+            location: "해운대해수욕장",
+            period: "매년 1월 중순",
+            tags: ["#겨울바다입수", "#이색체험", "#해운대"]
+          },
+          en: {
+            category: "Winter Ocean Challenge",
+            title: "Haeundae Polar Bear Festival",
+            desc: "Brave the chilly winter waters of Haeundae Beach to celebrate New Year vitality, featuring swimming challenges and lively beach performances.",
+            location: "Haeundae Beach",
+            period: "Mid-January",
+            tags: ["#WinterSwim", "#Haeundae", "#BucketList"]
+          },
+          "zh-CN": {
+            category: "冬季特色运动",
+            title: "海云台北极熊节",
+            desc: "在隆冬跳入冰凉的海云台大海祈愿新年健康的特色庆典，现场还有水上竞赛与丰富海滩表演。",
+            location: "海云台海水浴场",
+            period: "每年1月中旬",
+            tags: ["#冬泳挑战", "#特色体验", "#海云台"]
+          },
+          "zh-TW": {
+            category: "冬季特色運動",
+            title: "海雲台北極熊節",
+            desc: "在隆冬跳入冰涼的海雲台大海祈願新年健康的特色慶典，現場還有水上競賽與豐富海灘表演。",
+            location: "海雲台海水浴場",
+            period: "每年1月中旬",
+            tags: ["#冬泳挑戰", "#特色體驗", "#海雲台"]
+          },
+          ja: {
+            category: "冬のユニークスポーツ",
+            title: "海雲台（ヘウンデ）シロクマ祭り",
+            desc: "真冬の冷たい海雲台の海に飛び込み新年の健康を祈願する名物イベント。水泳大会やビーチパフォーマンスも開催されます。",
+            location: "海雲台海水浴場",
+            period: "毎年1月中旬",
+            tags: ["#寒中水泳", "#ユニーク体験", "#海雲台"]
+          }
+        }
       },
       {
         month: 2,
         season: "winter",
         emoji: "🌕",
-        category: "전통 세시풍속",
-        title: "해운대 달맞이 온천축제",
-        desc: "정월대보름을 맞아 백사장에서 거대한 달집을 태우며 한 해의 액운을 막고 소원을 비는 전통 민속 축제입니다.",
-        location: "해운대해수욕장 일원",
-        period: "음력 1월 15일 (2월경)",
-        tags: ["#달집태우기", "#강강술래", "#정월대보름"]
+        i18n: {
+          ko: {
+            category: "전통 세시풍속",
+            title: "해운대 달맞이 온천축제",
+            desc: "정월대보름을 맞아 백사장에서 거대한 달집을 태우며 한 해의 액운을 막고 소원을 비는 전통 민속 축제입니다.",
+            location: "해운대해수욕장 일원",
+            period: "음력 1월 15일 (2월경)",
+            tags: ["#달집태우기", "#강강술래", "#정월대보름"]
+          },
+          en: {
+            category: "Traditional Folk Festival",
+            title: "Haeundae Dalmaji Hot Spring Festival",
+            desc: "Held on the first full moon of the lunar year, featuring a giant bonfire ritual (Daljip) on the sand to ward off bad luck and make wishes.",
+            location: "Haeundae Beach Area",
+            period: "15th day of Lunar New Year (Feb)",
+            tags: ["#FullMoon", "#KoreanTradition", "#Bonfire"]
+          },
+          "zh-CN": {
+            category: "传统民俗庆典",
+            title: "海云台迎月温泉节",
+            desc: "适逢正月十五元宵节，在沙滩上点燃巨型月亮屋祈求新年平安顺遂的韩国传统民俗庆典。",
+            location: "海云台海水浴场一带",
+            period: "农历正月十五（2月左右）",
+            tags: ["#烧月亮屋", "#元宵民俗", "#海云台"]
+          },
+          "zh-TW": {
+            category: "傳統民俗慶典",
+            title: "海雲台迎月溫泉節",
+            desc: "適逢正月十五元宵節，在沙灘上點燃巨型月亮屋祈求新年平安順遂的韓國傳統民俗慶典。",
+            location: "海雲台海水浴場一帶",
+            period: "農曆正月十五（2月左右）",
+            tags: ["#燒月亮屋", "#元宵民俗", "#海雲台"]
+          },
+          ja: {
+            category: "伝統民俗祭り",
+            title: "海雲台（ヘウンデ）タルマジ温泉祭り",
+            desc: "小正月（旧暦1月15日）に砂浜で巨大な「月の家」を燃やし、厄払いと新年の願いを込める伝統民俗行事です。",
+            location: "海雲台海水浴場一帯",
+            period: "旧暦1月15日（2月頃）",
+            tags: ["#小正月", "#伝統行事", "#海雲台"]
+          }
+        }
       },
       {
         month: 3,
         season: "spring",
         emoji: "🏃",
-        category: "글로벌 스포츠",
-        title: "부산국제마라톤 / 3·1절 기념 대회",
-        desc: "따스한 봄바다 바람을 가르며 광안대교와 해안도로를 달리는 시민 참여형 마라톤 행사로 부산의 봄을 엽니다.",
-        location: "벡스코 ~ 광안대교 일대",
-        period: "3월 중",
-        tags: ["#광안대교러닝", "#봄맞이", "#스포츠"]
+        i18n: {
+          ko: {
+            category: "글로벌 스포츠",
+            title: "부산국제마라톤 대회",
+            desc: "따스한 봄바다 바람을 가르며 광안대교와 해안도로를 달리는 시민 참여형 마라톤 행사로 부산의 봄을 엽니다.",
+            location: "벡스코 ~ 광안대교 일대",
+            period: "3월 중",
+            tags: ["#광안대교러닝", "#봄맞이", "#스포츠"]
+          },
+          en: {
+            category: "Coastal Marathon",
+            title: "Busan International Marathon",
+            desc: "Welcome spring by running across the iconic Gwangan Bridge and scenic coastal roads with refreshing ocean breezes.",
+            location: "BEXCO & Gwangan Bridge",
+            period: "March",
+            tags: ["#GwanganBridge", "#BusanRun", "#SpringVibes"]
+          },
+          "zh-CN": {
+            category: "海滨马拉松",
+            title: "釜山国际马拉松大赛",
+            desc: "迎着温暖春风奔跑在广安大桥与海岸公路上的全民马拉松盛会，正式拉开釜山春季序幕。",
+            location: "BEXCO ~ 广安大桥一带",
+            period: "3月",
+            tags: ["#广安大桥", "#海景跑步", "#春季运动"]
+          },
+          "zh-TW": {
+            category: "海濱馬拉松",
+            title: "釜山國際馬拉松大賽",
+            desc: "迎著溫暖春風奔跑在廣安大橋與海岸公路上的全民馬拉松盛會，正式拉開釜山春季序幕。",
+            location: "BEXCO ~ 廣安大橋一帶",
+            period: "3月",
+            tags: ["#廣安大橋", "#海景跑步", "#春季運動"]
+          },
+          ja: {
+            category: "シーサイドマラソン",
+            title: "釜山国際マラソン大会",
+            desc: "春の潮風を感じながら広安大橋と海岸道路を駆け抜ける市民参加型マラソン。釜山の春の幕開けを告げます。",
+            location: "BEXCO〜広安大橋一帯",
+            period: "3月中",
+            tags: ["#広安大橋ラン", "#春の釜山", "#スポーツ"]
+          }
+        }
       },
       {
         month: 4,
         season: "spring",
-        emoji: "🌸",
-        category: "봄꽃·야간경관",
-        title: "대저 토마토축제 & 낙동강 유채꽃축제",
-        desc: "대저 생태공원을 가득 메운 국내 최대 규모의 노란 유채꽃밭과 지역 특산물 대저 짭짤이 토마토를 함께 즐기는 봄 대표 축제입니다.",
-        location: "강서구 대저생태공원",
-        period: "4월 초 ~ 중순",
-        tags: ["#유채꽃인생샷", "#대저토마토", "#봄나들이"]
+        emoji: "🌼",
+        i18n: {
+          ko: {
+            category: "봄꽃·자연",
+            title: "낙동강 유채꽃축제 & 대저 토마토축제",
+            desc: "대저생태공원을 가득 메운 국내 최대 규모의 노란 유채꽃밭과 지역 특산물 대저 짭짤이 토마토를 함께 즐기는 봄 대표 축제입니다.",
+            location: "강서구 대저생태공원",
+            period: "4월 초 ~ 중순",
+            tags: ["#유채꽃인생샷", "#대저토마토", "#봄나들이"]
+          },
+          en: {
+            category: "Spring Blossoms",
+            title: "Nakdonggang Canola Flower Festival",
+            desc: "Stroll through Korea's largest golden canola flower fields along the Nakdong River and taste famous local Daejeo tomatoes.",
+            location: "Daejeo Ecological Park",
+            period: "Early to Mid-April",
+            tags: ["#CanolaFlowers", "#SpringInBusan", "#PhotoSpot"]
+          },
+          "zh-CN": {
+            category: "春日花海",
+            title: "洛东江油菜花节 & 大渚番茄节",
+            desc: "漫步韩国最大规模的金色油菜花海，同时品尝釜山特产大渚咸甜番茄的春日代表庆典。",
+            location: "江西区大渚生态公园",
+            period: "4月上旬至中旬",
+            tags: ["#油菜花海", "#春季打卡", "#大渚番茄"]
+          },
+          "zh-TW": {
+            category: "春日花海",
+            title: "洛東江油菜花節 & 大渚番茄節",
+            desc: "漫步韓國最大規模的金色油菜花海，同時品嚐釜山特產大渚鹹甜番茄的春日代表慶典。",
+            location: "江西區大渚生態公園",
+            period: "4月上旬至中旬",
+            tags: ["#油菜花海", "#春季打卡", "#大渚番茄"]
+          },
+          ja: {
+            category: "春の花・自然",
+            title: "洛東江（ナクトンガン）菜の花祭り",
+            desc: "大渚生態公園一面に広がる韓国最大級の黄色い菜の花畑と、名産「大渚トマト」を同時に楽しめる春の定番イベントです。",
+            location: "江西区 大渚生態公園",
+            period: "4月上旬〜中旬",
+            tags: ["#菜の花畑", "#春のお出かけ", "#フォトスポット"]
+          }
+        }
       },
       {
         month: 5,
         season: "spring",
         emoji: "🏖️",
-        category: "해변 예술·전시",
-        title: "해운대 모래축제",
-        desc: "세계적인 모래 조각가들이 해운대 백사장 위에 거대한 예술 작품을 선보이며, 야간 미디어파사드와 샌드보드 체험도 즐길 수 있습니다.",
-        location: "해운대해수욕장 & 구남로",
-        period: "5월 중순 ~ 하순",
-        tags: ["#모래조각전", "#야간조명", "#가족나들이"]
+        i18n: {
+          ko: {
+            category: "해변 예술·전시",
+            title: "해운대 모래축제",
+            desc: "세계적인 모래 조각가들이 해운대 백사장 위에 거대한 예술 작품을 선보이며, 야간 미디어파사드와 샌드보드 체험도 즐길 수 있습니다.",
+            location: "해운대해수욕장 & 구남로",
+            period: "5월 중순 ~ 하순",
+            tags: ["#모래조각전", "#야간조명", "#가족나들이"]
+          },
+          en: {
+            category: "Beach Sand Art",
+            title: "Haeundae Sand Festival",
+            desc: "World-renowned sculptors turn Haeundae's white sand into massive artworks, complemented by night light shows and sandboarding.",
+            location: "Haeundae Beach & Gunam-ro",
+            period: "Mid to Late May",
+            tags: ["#SandSculpture", "#BeachArt", "#NightLights"]
+          },
+          "zh-CN": {
+            category: "沙滩艺术展",
+            title: "海云台沙雕节",
+            desc: "世界级沙雕艺术家在海云台白沙滩创作巨型沙雕作品，夜晚还有灯光秀与滑沙体验活动。",
+            location: "海云台海水浴场 & 龟南路",
+            period: "5月中旬至下旬",
+            tags: ["#巨型沙雕", "#夜景灯光", "#亲子游玩"]
+          },
+          "zh-TW": {
+            category: "沙灘藝術展",
+            title: "海雲台沙雕節",
+            desc: "世界級沙雕藝術家在海雲台白沙灘創作巨型沙雕作品，夜晚還有燈光秀與滑沙體驗活動。",
+            location: "海雲台海水浴場 & 龜南路",
+            period: "5月中旬至下旬",
+            tags: ["#巨型沙雕", "#夜景燈光", "#親子遊玩"]
+          },
+          ja: {
+            category: "ビーチアート展示",
+            title: "海雲台（ヘウンデ）砂祭り",
+            desc: "世界的な砂像彫刻家による巨大アートが砂浜に登場。夜間のライトアップやサンドボード体験も人気です。",
+            location: "海雲台海水浴場・亀南路",
+            period: "5月中旬〜下旬",
+            tags: ["#砂像アート", "#ナイトイルミ", "#家族旅行"]
+          }
+        }
       },
       {
         month: 6,
         season: "summer",
         emoji: "🍻",
-        category: "미식·페스티벌",
-        title: "부산수제맥주마스터스챌린지",
-        desc: "부산 로컬 브루어리의 개성 넘치는 수제맥주와 푸드트럭, 라이브 버스킹 공연을 한자리에서 즐기는 초여름 페스티벌입니다.",
-        location: "영화의전당 야외광장",
-        period: "6월 중",
-        tags: ["#수제맥주", "#야외공연", "#초여름밤"]
+        i18n: {
+          ko: {
+            category: "미식·페스티벌",
+            title: "부산수제맥주마스터스챌린지",
+            desc: "부산 로컬 브루어리의 개성 넘치는 수제맥주와 푸드트럭, 라이브 버스킹 공연을 한자리에서 즐기는 초여름 페스티벌입니다.",
+            location: "영화의전당 야외광장",
+            period: "6월 중",
+            tags: ["#수제맥주", "#야외공연", "#초여름밤"]
+          },
+          en: {
+            category: "Craft Beer & Food",
+            title: "Busan Craft Beer Masters Challenge",
+            desc: "Kick off early summer with Busan's finest local craft breweries, gourmet food trucks, and live acoustic performances.",
+            location: "Busan Cinema Center Outdoor Plaza",
+            period: "June",
+            tags: ["#CraftBeer", "#FoodTrucks", "#EarlySummer"]
+          },
+          "zh-CN": {
+            category: "美食啤酒节",
+            title: "釜山精酿啤酒大师挑战赛",
+            desc: "汇聚釜山本地精酿啤酒厂特色佳酿、美食餐车与现场音乐演出的初夏户外派对。",
+            location: "电影殿堂露天广场",
+            period: "6月",
+            tags: ["#精酿啤酒", "#美食餐车", "#初夏之夜"]
+          },
+          "zh-TW": {
+            category: "美食啤酒節",
+            title: "釜山精釀啤酒大師挑戰賽",
+            desc: "匯聚釜山本地精釀啤酒廠特色佳釀、美食餐車與現場音樂演出的初夏戶外派對。",
+            location: "電影殿堂露天廣場",
+            period: "6月",
+            tags: ["#精釀啤酒", "#美食餐車", "#初夏之夜"]
+          },
+          ja: {
+            category: "グルメ・フェスティバル",
+            title: "釜山クラフトビール・マスターズチャレンジ",
+            desc: "釜山ローカルブルワリーの個性豊かなクラフトビールとフードトラック、ライブ音楽を満喫できる初夏のフェスです。",
+            location: "映画の殿堂 野外広場",
+            period: "6月中",
+            tags: ["#クラフトビール", "#グルメフェス", "#初夏の夜"]
+          }
+        }
       },
       {
         month: 7,
         season: "summer",
-        emoji: "🎶",
-        category: "여름 음악 축제",
-        title: "부산국제록페스티벌 / 워터밤 부산",
-        desc: "뜨거운 여름 부산을 대표하는 대형 음악 축제로, 국내외 정상급 아티스트들의 라이브 무대와 시원한 물놀이가 펼쳐집니다.",
-        location: "삼락생태공원 / 부산항 일원",
-        period: "7월 ~ 8월",
-        tags: ["#록페스티벌", "#여름휴가", "#라이브무대"]
+        emoji: "🎸",
+        i18n: {
+          ko: {
+            category: "여름 음악 축제",
+            title: "부산국제록페스티벌 / 워터밤 부산",
+            desc: "뜨거운 여름 부산을 대표하는 대형 음악 축제로, 국내외 정상급 아티스트들의 라이브 무대와 시원한 물놀이가 펼쳐집니다.",
+            location: "삼락생태공원 / 부산항 일원",
+            period: "7월 ~ 8월",
+            tags: ["#록페스티벌", "#여름휴가", "#라이브무대"]
+          },
+          en: {
+            category: "Summer Music Festival",
+            title: "Busan International Rock Festival & Waterbomb",
+            desc: "Feel the summer heat with top global and Korean artists, energetic live stages, and thrilling water-fight music parties.",
+            location: "Samnak Ecological Park / Busan Port",
+            period: "July – August",
+            tags: ["#LiveMusic", "#SummerParty", "#BusanRockFest"]
+          },
+          "zh-CN": {
+            category: "夏日音乐节",
+            title: "釜山国际摇滚音乐节 / Waterbomb",
+            desc: "代表釜山盛夏的大型音乐盛典，国内外顶尖艺人轮番献唱，带来燃爆全场的现场舞台与清凉水战。",
+            location: "三乐生态公园 / 釜山港一带",
+            period: "7月 ~ 8月",
+            tags: ["#摇滚音乐节", "#夏日狂欢", "#Live现场"]
+          },
+          "zh-TW": {
+            category: "夏日音樂節",
+            title: "釜山國際搖滾音樂節 / Waterbomb",
+            desc: "代表釜山盛夏的大型音樂盛典，國內外頂尖藝人輪番獻唱，帶來燃爆全場的現場舞台與清涼水戰。",
+            location: "三樂生態公園 / 釜山港一帶",
+            period: "7月 ~ 8月",
+            tags: ["#搖滾音樂節", "#夏日狂歡", "#Live現場"]
+          },
+          ja: {
+            category: "夏フェス・音楽",
+            title: "釜山国際ロックフェスティバル / WATERBOMB",
+            desc: "熱い釜山の夏を象徴する大型音楽フェス。国内外の人気アーティストによる圧巻のライブステージが繰り広げられます。",
+            location: "三楽生態公園 / 釜山港一帯",
+            period: "7月〜8月",
+            tags: ["#夏フェス", "#ライブ音楽", "#サマーバケーション"]
+          }
+        }
       },
       {
         month: 8,
         season: "summer",
         emoji: "🌊",
-        category: "해양 종합 축제",
-        title: "부산바다축제",
-        desc: "다대포·해운대·광안리 등 부산 주요 해수욕장에서 나이트 풀파티, 불꽃쇼, 해변 댄스 파티가 열리는 한여름 밤의 축제입니다.",
-        location: "다대포·해운대·광안리 해수욕장",
-        period: "8월 초",
-        tags: ["#나이트풀파티", "#다대포노을", "#여름밤"]
+        i18n: {
+          ko: {
+            category: "해양 종합 축제",
+            title: "부산바다축제",
+            desc: "다대포·해운대·광안리 등 부산 주요 해수욕장에서 나이트 풀파티, 불꽃쇼, 해변 댄스 파티가 열리는 한여름 밤의 축제입니다.",
+            location: "다대포·해운대·광안리 해수욕장",
+            period: "8월 초",
+            tags: ["#나이트풀파티", "#다대포노을", "#여름밤"]
+          },
+          en: {
+            category: "Summer Beach Party",
+            title: "Busan Sea Festival",
+            desc: "Busan's beaches come alive at night with pool parties, sunset concerts at Dadaepo, and vibrant beachfront dance events.",
+            location: "Dadaepo, Haeundae & Gwangalli Beaches",
+            period: "Early August",
+            tags: ["#BeachParty", "#SunsetConcert", "#SummerNight"]
+          },
+          "zh-CN": {
+            category: "海洋综合庆典",
+            title: "釜山大海节",
+            desc: "在多大浦、海云台、广安里等主要海水浴场举办夜间泳池派对、烟花秀与海滩舞会的盛夏狂欢。",
+            location: "多大浦·海云台·广安里海水浴场",
+            period: "8月上旬",
+            tags: ["#夜间泳池派对", "#多大浦日落", "#釜山夏夜"]
+          },
+          "zh-TW": {
+            category: "海洋綜合慶典",
+            title: "釜山大海節",
+            desc: "在多大浦、海雲台、廣安里等主要海水浴場舉辦夜間泳池派對、煙火秀與海灘舞會的盛夏狂歡。",
+            location: "多大浦·海雲台·廣安里海水浴場",
+            period: "8月上旬",
+            tags: ["#夜間泳池派對", "#多大浦日落", "#釜山夏夜"]
+          },
+          ja: {
+            category: "海洋総合フェスティバル",
+            title: "釜山海祭り",
+            desc: "多大浦・海雲台・広安里など釜山の主要ビーチでナイトプールパーティーや花火、ビーチダンスが楽しめる真夏の祭典です。",
+            location: "多大浦・海雲台・広安里海水浴場",
+            period: "8月上旬",
+            tags: ["#ナイトプール", "#多大浦の夕日", "#真夏の夜"]
+          }
+        }
       },
       {
         month: 9,
         season: "autumn",
         emoji: "🎨",
-        category: "국제 현대미술",
-        title: "부산비엔날레 / 바다미술제",
-        desc: "격년으로 번갈아 열리는 국제 현대미술 행사로, 미술관과 다대포·일광 해변 등 부산의 공간 전체가 거대한 전시장으로 변신합니다.",
-        location: "부산현대미술관 및 주요 해변",
-        period: "9월 ~ 10월",
-        tags: ["#현대미술", "#전시관람", "#문화산책"]
+        i18n: {
+          ko: {
+            category: "국제 현대미술",
+            title: "부산비엔날레 / 바다미술제",
+            desc: "격년으로 번갈아 열리는 국제 현대미술 행사로, 미술관과 다대포·일광 해변 등 부산의 공간 전체가 거대한 전시장으로 변신합니다.",
+            location: "부산현대미술관 및 주요 해변",
+            period: "9월 ~ 10월",
+            tags: ["#현대미술", "#전시관람", "#문화산책"]
+          },
+          en: {
+            category: "Contemporary Art",
+            title: "Busan Biennale / Sea Art Festival",
+            desc: "Alternating annually, these international exhibitions transform Busan's museums and scenic coastlines into open-air art galleries.",
+            location: "MoCA Busan & Coastal Venues",
+            period: "September – October",
+            tags: ["#ContemporaryArt", "#ArtExhibition", "#CultureTrip"]
+          },
+          "zh-CN": {
+            category: "国际当代艺术",
+            title: "釜山双年展 / 大海美术节",
+            desc: "隔年交替举办的国际当代艺术盛事，将美术馆与多大浦、日光海滩等城市海岸化身为大型艺术展厅。",
+            location: "釜山现代美术馆及主要海滩",
+            period: "9月 ~ 10月",
+            tags: ["#当代艺术", "#艺术展览", "#文艺漫步"]
+          },
+          "zh-TW": {
+            category: "國際當代藝術",
+            title: "釜山雙年展 / 大海美術節",
+            desc: "隔年交替舉辦的國際當代藝術盛事，將美術館與多大浦、日光海灘等城市海岸化身為大型藝術展廳。",
+            location: "釜山現代美術館及主要海灘",
+            period: "9月 ~ 10月",
+            tags: ["#當代藝術", "#藝術展覽", "#文藝漫步"]
+          },
+          ja: {
+            category: "国際現代アート",
+            title: "釜山ビエンナーレ / 海の美術祭",
+            desc: "隔年で交互に開催される国際現代アート展。美術館から多大浦・日光ビーチまで釜山の街全体が巨大な展示空間に変わります。",
+            location: "釜山現代美術館および主要ビーチ",
+            period: "9月〜10月",
+            tags: ["#現代アート", "#美術展", "#アート散策"]
+          }
+        }
       },
       {
         month: 10,
         season: "autumn",
         emoji: "🎬",
-        category: "아시아 최대 영화제",
-        title: "부산국제영화제 (BIFF)",
-        desc: "전 세계 영화인과 관객이 해운대 영화의전당과 남포동 일대에 모여 최신 화제작 상영과 오픈 토크를 즐기는 아시아 대표 영화제입니다.",
-        location: "영화의전당 및 해운대 일원",
-        period: "10월 초",
-        tags: ["#BIFF", "#레드카펫", "#야외상영"]
+        i18n: {
+          ko: {
+            category: "아시아 최대 영화제",
+            title: "부산국제영화제 (BIFF)",
+            desc: "전 세계 영화인과 관객이 해운대 영화의전당과 남포동 일대에 모여 최신 화제작 상영과 오픈 토크를 즐기는 아시아 대표 영화제입니다.",
+            location: "영화의전당 및 해운대 일원",
+            period: "10월 초",
+            tags: ["#BIFF", "#레드카펫", "#야외상영"]
+          },
+          en: {
+            category: "Asia's Premier Film Fest",
+            title: "Busan International Film Festival (BIFF)",
+            desc: "Global filmmakers and cinema lovers gather at the Busan Cinema Center for world premieres, red carpet events, and outdoor screenings.",
+            location: "Busan Cinema Center & Haeundae",
+            period: "Early October",
+            tags: ["#BIFF", "#RedCarpet", "#CinemaLovers"]
+          },
+          "zh-CN": {
+            category: "亚洲顶级电影节",
+            title: "釜山国际电影节 (BIFF)",
+            desc: "全球影人与影迷齐聚电影殿堂与海云台一带，共赏世界首映佳片、红毯盛典与露天放映的亚洲代表性电影节。",
+            location: "电影殿堂及海云台一带",
+            period: "10月上旬",
+            tags: ["#BIFF", "#红毯盛典", "#露天电影"]
+          },
+          "zh-TW": {
+            category: "亞洲頂級電影節",
+            title: "釜山國際電影節 (BIFF)",
+            desc: "全球影人與影迷齊聚電影殿堂與海雲台一帶，共賞世界首映佳片、紅毯盛典與露天放映的亞洲代表性電影節。",
+            location: "電影殿堂及海雲台一帶",
+            period: "10月上旬",
+            tags: ["#BIFF", "#紅毯盛典", "#露天電影"]
+          },
+          ja: {
+            category: "アジア最大級の映画祭",
+            title: "釜山国際映画祭（BIFF）",
+            desc: "世界中の映画人とファンが映画の殿堂や海雲台に集結。話題作の上映やレッドカーペット、野外トークが楽しめるアジア代表の映画祭です。",
+            location: "映画の殿堂および海雲台一帯",
+            period: "10月上旬",
+            tags: ["#BIFF", "#レッドカーペット", "#野外上映"]
+          }
+        }
       },
       {
         month: 11,
         season: "autumn",
         emoji: "🎆",
-        category: "초대형 불꽃쇼",
-        title: "부산불꽃축제",
-        desc: "광안대교를 배경으로 초대형 불꽃과 레이저, 음악이 어우러지는 대한민국 대표 불꽃 축제로, 광안리 밤하늘을 화려하게 수놓습니다.",
-        location: "광안리해수욕장 일원",
-        period: "11월 초",
-        tags: ["#광안대교", "#멀티불꽃쇼", "#가을밤하이라이트"]
+        i18n: {
+          ko: {
+            category: "초대형 불꽃쇼",
+            title: "부산불꽃축제",
+            desc: "광안대교를 배경으로 초대형 불꽃과 레이저, 음악이 어우러지는 대한민국 대표 불꽃 축제로, 광안리 밤하늘을 화려하게 수놓습니다.",
+            location: "광안리해수욕장 일원",
+            period: "11월 초",
+            tags: ["#광안대교", "#멀티불꽃쇼", "#가을밤하이라이트"]
+          },
+          en: {
+            category: "Spectacular Fireworks",
+            title: "Busan Fireworks Festival",
+            desc: "A breathtaking multimedia show combining massive fireworks, lasers, and music set against the illuminated Gwangan Bridge.",
+            location: "Gwangalli Beach",
+            period: "Early November",
+            tags: ["#Fireworks", "#GwanganBridge", "#MustSeeBusan"]
+          },
+          "zh-CN": {
+            category: "超大型烟花秀",
+            title: "釜山烟花节",
+            desc: "以璀璨的广安大桥为背景，将巨型烟花、激光与音乐完美融合，点亮广安里夜空的韩国代表性烟花盛典。",
+            location: "广安里海水浴场一带",
+            period: "11月上旬",
+            tags: ["#广安大桥", "#烟花盛典", "#秋夜高光"]
+          },
+          "zh-TW": {
+            category: "超大型煙火秀",
+            title: "釜山煙火節",
+            desc: "以璀璨的廣安大橋為背景，將巨型煙火、雷射與音樂完美融合，點亮廣安里夜空的韓國代表性煙火盛典。",
+            location: "廣安里海水浴場一帶",
+            period: "11月上旬",
+            tags: ["#廣安大橋", "#煙火盛典", "#秋夜高光"]
+          },
+          ja: {
+            category: "超大型花火ショー",
+            title: "釜山花火祭り",
+            desc: "ライトアップされた広安大橋を背景に、大迫力の花火とレーザー、音楽が融合する韓国屈指の花火大会です。",
+            location: "広安里（クァンアンリ）海水浴場一帯",
+            period: "11月上旬",
+            tags: ["#広安大橋", "#花火大会", "#秋の絶景"]
+          }
+        }
       },
       {
         month: 12,
         season: "winter",
         emoji: "✨",
-        category: "겨울 빛 축제",
-        title: "해운대 빛축제 & 광복로 겨울빛트리축제",
-        desc: "해운대 해변과 남포동 광복로 거리가 수만 개의 LED 조형물과 대형 크리스마스트리로 물들어 연말 낭만을 선사합니다.",
-        location: "해운대해수욕장 / 중구 광복로",
-        period: "12월 ~ 이듬해 1월",
-        tags: ["#크리스마스", "#야경명소", "#연말데이트"]
+        i18n: {
+          ko: {
+            category: "겨울 빛 축제",
+            title: "해운대 빛축제 & 광복로 겨울빛트리축제",
+            desc: "해운대 해변과 남포동 광복로 거리가 수만 개의 LED 조형물과 대형 크리스마스트리로 물들어 연말 낭만을 선사합니다.",
+            location: "해운대해수욕장 / 중구 광복로",
+            period: "12월 ~ 이듬해 1월",
+            tags: ["#크리스마스", "#야경명소", "#연말데이트"]
+          },
+          en: {
+            category: "Winter Illuminations",
+            title: "Haeundae Light Festival & Gwangbok-ro Tree Fest",
+            desc: "Dazzling LED installations along Haeundae Beach and giant Christmas trees in Nampo-dong create a magical year-end atmosphere.",
+            location: "Haeundae Beach & Gwangbok-ro",
+            period: "December – January",
+            tags: ["#WinterLights", "#ChristmasInBusan", "#NightView"]
+          },
+          "zh-CN": {
+            category: "冬季灯光节",
+            title: "海云台灯光节 & 光复路圣诞树文化节",
+            desc: "海云台海滩与南浦洞光复路街头被数万盏LED灯饰与巨型圣诞树点亮，营造浪漫温馨的年末氛围。",
+            location: "海云台海水浴场 / 中区光复路",
+            period: "12月 ~ 次年1月",
+            tags: ["#圣诞树", "#夜景打卡", "#年末浪漫"]
+          },
+          "zh-TW": {
+            category: "冬季燈光節",
+            title: "海雲台燈光節 & 光復路聖誕樹文化節",
+            desc: "海雲台海灘與南浦洞光復路街頭被數萬盞LED燈飾與巨型聖誕樹點亮，營造浪漫溫馨的年末氛圍。",
+            location: "海雲台海水浴場 / 中區光復路",
+            period: "12月 ~ 次年1月",
+            tags: ["#聖誕樹", "#夜景打卡", "#年末浪漫"]
+          },
+          ja: {
+            category: "冬のイルミネーション",
+            title: "海雲台ライトフェスティバル & 光復路ツリー祭り",
+            desc: "海雲台ビーチと南浦洞・光復路が数万個のLEDオブジェと巨大クリスマスツリーで彩られ、ロマンチックな年末を演出します。",
+            location: "海雲台海水浴場 / 中区 光復路",
+            period: "12月〜翌年1月",
+            tags: ["#イルミネーション", "#クリスマス", "#夜景スポット"]
+          }
+        }
       }
     ];
 
+    let currentLang = "ko";
     let filteredEvents = [...busanEvents];
     let currentIndex = 0;
     let selectedMonth = "all";
@@ -462,12 +1000,45 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
 
-    function initFilters() {
-      const allBtn = createFilterButton("전체", "all", true);
-      filterContainer.appendChild(allBtn);
+    function detectInitialLanguage() {
+      const navLang = (navigator.language || "ko").toLowerCase();
+      if (navLang.startsWith("ko")) return "ko";
+      if (navLang.startsWith("ja")) return "ja";
+      if (navLang === "zh-tw" || navLang === "zh-hk" || navLang.includes("hant")) return "zh-TW";
+      if (navLang.startsWith("zh")) return "zh-CN";
+      return "en";
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const t = uiStrings[lang];
+      document.getElementById("uiTitle").textContent = t.title;
+      document.getElementById("uiSubtitle").textContent = t.subtitle;
+      document.getElementById("uiLabelLocation").textContent = t.locationLabel;
+      document.getElementById("uiLabelPeriod").textContent = t.periodLabel;
+
+      renderMonthFilters();
+      renderCard();
+    }
+
+    function renderMonthFilters() {
+      const t = uiStrings[currentLang];
+      filterContainer.innerHTML = "";
+
+      filterContainer.appendChild(
+        createFilterButton(t.all, "all", selectedMonth === "all")
+      );
 
       for (let m = 1; m <= 12; m++) {
-        filterContainer.appendChild(createFilterButton(`${m}월`, m, false));
+        filterContainer.appendChild(
+          createFilterButton(t.monthNames[m - 1], m, String(selectedMonth) === String(m))
+        );
       }
     }
 
@@ -482,16 +1053,13 @@
 
     function selectMonth(month) {
       selectedMonth = month;
-      document.querySelectorAll(".month-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.month === String(month));
-      });
-
       filteredEvents =
         month === "all"
           ? [...busanEvents]
           : busanEvents.filter((item) => item.month === Number(month));
 
       currentIndex = 0;
+      renderMonthFilters();
       renderCard();
     }
 
@@ -499,10 +1067,11 @@
       const item = filteredEvents[currentIndex];
       if (!item) return;
 
-      // 계절 테마 적용
+      const t = uiStrings[currentLang];
+      const localized = item.i18n[currentLang] || item.i18n.ko;
+
       cardStage.className = `card-stage theme-${item.season}`;
 
-      // 상단 프로그레스 바 갱신
       progressBars.innerHTML = filteredEvents
         .map(
           (_, idx) =>
@@ -510,18 +1079,17 @@
         )
         .join("");
 
-      // 텍스트 & 메타 업데이트
-      document.getElementById("cardMonth").textContent = `${item.month}월 추천`;
+      document.getElementById("cardMonth").textContent = t.monthBadge(item.month);
       document.getElementById("pageCounter").textContent = `${currentIndex + 1} / ${filteredEvents.length}`;
       document.getElementById("cardEmoji").textContent = item.emoji;
-      document.getElementById("cardCategory").textContent = item.category;
-      document.getElementById("cardTitle").textContent = item.title;
-      document.getElementById("cardDesc").textContent = item.desc;
-      document.getElementById("cardLocation").textContent = item.location;
-      document.getElementById("cardPeriod").textContent = item.period;
+      document.getElementById("cardCategory").textContent = localized.category;
+      document.getElementById("cardTitle").textContent = localized.title;
+      document.getElementById("cardDesc").textContent = localized.desc;
+      document.getElementById("cardLocation").textContent = localized.location;
+      document.getElementById("cardPeriod").textContent = localized.period;
 
       const tagsContainer = document.getElementById("cardTags");
-      tagsContainer.innerHTML = item.tags
+      tagsContainer.innerHTML = localized.tags
         .map((tag) => `<span class="tag">${tag}</span>`)
         .join("");
 
@@ -537,16 +1105,18 @@
       }
     }
 
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
     prevBtn.addEventListener("click", () => moveCard(-1));
     nextBtn.addEventListener("click", () => moveCard(1));
 
-    // 키보드 좌우 화살표 지원
     window.addEventListener("keydown", (e) => {
       if (e.key === "ArrowLeft") moveCard(-1);
       if (e.key === "ArrowRight") moveCard(1);
     });
 
-    // 모바일 스와이프 지원
     let touchStartX = 0;
     cardStage.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].screenX;
@@ -558,8 +1128,8 @@
       }
     });
 
-    initFilters();
-    renderCard();
+    // 브라우저 언어에 맞춰 초기화 (한국어로 고정하려면 setLanguage("ko")로 변경)
+    setLanguage(detectInitialLanguage());
   </script>
 </body>
 </html>
