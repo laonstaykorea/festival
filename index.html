@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>월별 부산 축제·행사 카드뉴스</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --accent: #0284c7;
+      --card-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    /* 월별 필터 버튼 */
+    .month-filter {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    .month-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-sub);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .month-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .month-btn.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #ffffff;
+    }
+
+    /* 카드 뉴스 뷰포트 & 버튼 */
+    .carousel-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 1.2rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      transform: scale(1.08);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    /* 4:5 인스타그램 카드뉴스 비율 */
+    .card-stage {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 4 / 5;
+      border-radius: 24px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      position: relative;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      transition: background 0.45s ease;
+      user-select: none;
+    }
+
+    /* 계절별 배경 테마 */
+    .theme-winter { background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%); }
+    .theme-spring { background: linear-gradient(145deg, #be185d 0%, #ec4899 55%, #f59e0b 100%); }
+    .theme-summer { background: linear-gradient(145deg, #0369a1 0%, #06b6d4 55%, #10b981 100%); }
+    .theme-autumn { background: linear-gradient(145deg, #7c2d12 0%, #ea580c 55%, #eab308 100%); }
+
+    /* 상단 진행 바 */
+    .progress-bars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .progress-segment {
+      height: 3px;
+      flex: 1;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 2px;
+      transition: background 0.25s ease;
+    }
+
+    .progress-segment.active {
+      background: #ffffff;
+    }
+
+    /* 카드 상단 메타 */
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .month-badge {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .page-counter {
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    /* 카드 중앙 핵심 콘텐츠 */
+    .card-body {
+      my-auto: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-emoji {
+      font-size: 3.4rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+    }
+
+    .card-category {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+    }
+
+    .card-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    .card-desc {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      opacity: 0.94;
+      word-break: keep-all;
+    }
+
+    /* 카드 하단 장소·팁 박스 */
+    .card-footer {
+      background: rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-label {
+      font-weight: 700;
+      opacity: 0.8;
+      min-width: 38px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 520px) {
+      .nav-btn {
+        position: absolute;
+        z-index: 10;
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.88);
+      }
+      #prevBtn { left: 8px; }
+      #nextBtn { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌊 월별 부산 대표 축제·행사</h1>
+    <p>원하는 월을 선택하거나 좌우로 넘겨 카드뉴스를 확인하세요</p>
+  </header>
+
+  <nav class="month-filter" id="monthFilter"></nav>
+
+  <main class="carousel-wrapper">
+    <button class="nav-btn" id="prevBtn" aria-label="이전 카드">‹</button>
+
+    <article class="card-stage theme-winter" id="cardStage">
+      <div>
+        <div class="progress-bars" id="progressBars"></div>
+        <div class="card-top">
+          <span class="month-badge" id="cardMonth">1월</span>
+          <span class="page-counter" id="pageCounter">1 / 12</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="card-emoji" id="cardEmoji">❄️</div>
+        <div class="card-category" id="cardCategory">겨울 이색 체험</div>
+        <h2 class="card-title" id="cardTitle">해운대 북극곰축제</h2>
+        <p class="card-desc" id="cardDesc">
+          한겨울 차가운 해운대 바다에 뛰어들어 새해 건강과 패기를 다지는 부산의 대표 겨울 이색 축제입니다.
+        </p>
+      </div>
+
+      <div class="card-footer">
+        <div class="info-row">
+          <span class="info-label">장소</span>
+          <span id="cardLocation">해운대해수욕장 일원</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">시기</span>
+          <span id="cardPeriod">매년 1월 중순</span>
+        </div>
+        <div class="tags" id="cardTags"></div>
+      </div>
+    </article>
+
+    <button class="nav-btn" id="nextBtn" aria-label="다음 카드">›</button>
+  </main>
+
+  <script>
+    const busanEvents = [
+      {
+        month: 1,
+        season: "winter",
+        emoji: "🐻‍❄️",
+        category: "겨울 이색 스포츠",
+        title: "해운대 북극곰축제",
+        desc: "한겨울 차가운 해운대 바다에 뛰어들어 새해 건강을 기원하는 이색 겨울 축제입니다. 물놀이 대회와 다양한 해변 퍼포먼스가 함께 열립니다.",
+        location: "해운대해수욕장",
+        period: "1월 중순",
+        tags: ["#겨울바다입수", "#이색체험", "#해운대"]
+      },
+      {
+        month: 2,
+        season: "winter",
+        emoji: "🌕",
+        category: "전통 세시풍속",
+        title: "해운대 달맞이 온천축제",
+        desc: "정월대보름을 맞아 백사장에서 거대한 달집을 태우며 한 해의 액운을 막고 소원을 비는 전통 민속 축제입니다.",
+        location: "해운대해수욕장 일원",
+        period: "음력 1월 15일 (2월경)",
+        tags: ["#달집태우기", "#강강술래", "#정월대보름"]
+      },
+      {
+        month: 3,
+        season: "spring",
+        emoji: "🏃",
+        category: "글로벌 스포츠",
+        title: "부산국제마라톤 / 3·1절 기념 대회",
+        desc: "따스한 봄바다 바람을 가르며 광안대교와 해안도로를 달리는 시민 참여형 마라톤 행사로 부산의 봄을 엽니다.",
+        location: "벡스코 ~ 광안대교 일대",
+        period: "3월 중",
+        tags: ["#광안대교러닝", "#봄맞이", "#스포츠"]
+      },
+      {
+        month: 4,
+        season: "spring",
+        emoji: "🌸",
+        category: "봄꽃·야간경관",
+        title: "대저 토마토축제 & 낙동강 유채꽃축제",
+        desc: "대저 생태공원을 가득 메운 국내 최대 규모의 노란 유채꽃밭과 지역 특산물 대저 짭짤이 토마토를 함께 즐기는 봄 대표 축제입니다.",
+        location: "강서구 대저생태공원",
+        period: "4월 초 ~ 중순",
+        tags: ["#유채꽃인생샷", "#대저토마토", "#봄나들이"]
+      },
+      {
+        month: 5,
+        season: "spring",
+        emoji: "🏖️",
+        category: "해변 예술·전시",
+        title: "해운대 모래축제",
+        desc: "세계적인 모래 조각가들이 해운대 백사장 위에 거대한 예술 작품을 선보이며, 야간 미디어파사드와 샌드보드 체험도 즐길 수 있습니다.",
+        location: "해운대해수욕장 & 구남로",
+        period: "5월 중순 ~ 하순",
+        tags: ["#모래조각전", "#야간조명", "#가족나들이"]
+      },
+      {
+        month: 6,
+        season: "summer",
+        emoji: "🍻",
+        category: "미식·페스티벌",
+        title: "부산수제맥주마스터스챌린지",
+        desc: "부산 로컬 브루어리의 개성 넘치는 수제맥주와 푸드트럭, 라이브 버스킹 공연을 한자리에서 즐기는 초여름 페스티벌입니다.",
+        location: "영화의전당 야외광장",
+        period: "6월 중",
+        tags: ["#수제맥주", "#야외공연", "#초여름밤"]
+      },
+      {
+        month: 7,
+        season: "summer",
+        emoji: "🎶",
+        category: "여름 음악 축제",
+        title: "부산국제록페스티벌 / 워터밤 부산",
+        desc: "뜨거운 여름 부산을 대표하는 대형 음악 축제로, 국내외 정상급 아티스트들의 라이브 무대와 시원한 물놀이가 펼쳐집니다.",
+        location: "삼락생태공원 / 부산항 일원",
+        period: "7월 ~ 8월",
+        tags: ["#록페스티벌", "#여름휴가", "#라이브무대"]
+      },
+      {
+        month: 8,
+        season: "summer",
+        emoji: "🌊",
+        category: "해양 종합 축제",
+        title: "부산바다축제",
+        desc: "다대포·해운대·광안리 등 부산 주요 해수욕장에서 나이트 풀파티, 불꽃쇼, 해변 댄스 파티가 열리는 한여름 밤의 축제입니다.",
+        location: "다대포·해운대·광안리 해수욕장",
+        period: "8월 초",
+        tags: ["#나이트풀파티", "#다대포노을", "#여름밤"]
+      },
+      {
+        month: 9,
+        season: "autumn",
+        emoji: "🎨",
+        category: "국제 현대미술",
+        title: "부산비엔날레 / 바다미술제",
+        desc: "격년으로 번갈아 열리는 국제 현대미술 행사로, 미술관과 다대포·일광 해변 등 부산의 공간 전체가 거대한 전시장으로 변신합니다.",
+        location: "부산현대미술관 및 주요 해변",
+        period: "9월 ~ 10월",
+        tags: ["#현대미술", "#전시관람", "#문화산책"]
+      },
+      {
+        month: 10,
+        season: "autumn",
+        emoji: "🎬",
+        category: "아시아 최대 영화제",
+        title: "부산국제영화제 (BIFF)",
+        desc: "전 세계 영화인과 관객이 해운대 영화의전당과 남포동 일대에 모여 최신 화제작 상영과 오픈 토크를 즐기는 아시아 대표 영화제입니다.",
+        location: "영화의전당 및 해운대 일원",
+        period: "10월 초",
+        tags: ["#BIFF", "#레드카펫", "#야외상영"]
+      },
+      {
+        month: 11,
+        season: "autumn",
+        emoji: "🎆",
+        category: "초대형 불꽃쇼",
+        title: "부산불꽃축제",
+        desc: "광안대교를 배경으로 초대형 불꽃과 레이저, 음악이 어우러지는 대한민국 대표 불꽃 축제로, 광안리 밤하늘을 화려하게 수놓습니다.",
+        location: "광안리해수욕장 일원",
+        period: "11월 초",
+        tags: ["#광안대교", "#멀티불꽃쇼", "#가을밤하이라이트"]
+      },
+      {
+        month: 12,
+        season: "winter",
+        emoji: "✨",
+        category: "겨울 빛 축제",
+        title: "해운대 빛축제 & 광복로 겨울빛트리축제",
+        desc: "해운대 해변과 남포동 광복로 거리가 수만 개의 LED 조형물과 대형 크리스마스트리로 물들어 연말 낭만을 선사합니다.",
+        location: "해운대해수욕장 / 중구 광복로",
+        period: "12월 ~ 이듬해 1월",
+        tags: ["#크리스마스", "#야경명소", "#연말데이트"]
+      }
+    ];
+
+    let filteredEvents = [...busanEvents];
+    let currentIndex = 0;
+    let selectedMonth = "all";
+
+    const filterContainer = document.getElementById("monthFilter");
+    const cardStage = document.getElementById("cardStage");
+    const progressBars = document.getElementById("progressBars");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function initFilters() {
+      const allBtn = createFilterButton("전체", "all", true);
+      filterContainer.appendChild(allBtn);
+
+      for (let m = 1; m <= 12; m++) {
+        filterContainer.appendChild(createFilterButton(`${m}월`, m, false));
+      }
+    }
+
+    function createFilterButton(label, value, isActive) {
+      const btn = document.createElement("button");
+      btn.className = `month-btn ${isActive ? "active" : ""}`;
+      btn.textContent = label;
+      btn.dataset.month = value;
+      btn.addEventListener("click", () => selectMonth(value));
+      return btn;
+    }
+
+    function selectMonth(month) {
+      selectedMonth = month;
+      document.querySelectorAll(".month-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.month === String(month));
+      });
+
+      filteredEvents =
+        month === "all"
+          ? [...busanEvents]
+          : busanEvents.filter((item) => item.month === Number(month));
+
+      currentIndex = 0;
+      renderCard();
+    }
+
+    function renderCard() {
+      const item = filteredEvents[currentIndex];
+      if (!item) return;
+
+      // 계절 테마 적용
+      cardStage.className = `card-stage theme-${item.season}`;
+
+      // 상단 프로그레스 바 갱신
+      progressBars.innerHTML = filteredEvents
+        .map(
+          (_, idx) =>
+            `<div class="progress-segment ${idx === currentIndex ? "active" : ""}"></div>`
+        )
+        .join("");
+
+      // 텍스트 & 메타 업데이트
+      document.getElementById("cardMonth").textContent = `${item.month}월 추천`;
+      document.getElementById("pageCounter").textContent = `${currentIndex + 1} / ${filteredEvents.length}`;
+      document.getElementById("cardEmoji").textContent = item.emoji;
+      document.getElementById("cardCategory").textContent = item.category;
+      document.getElementById("cardTitle").textContent = item.title;
+      document.getElementById("cardDesc").textContent = item.desc;
+      document.getElementById("cardLocation").textContent = item.location;
+      document.getElementById("cardPeriod").textContent = item.period;
+
+      const tagsContainer = document.getElementById("cardTags");
+      tagsContainer.innerHTML = item.tags
+        .map((tag) => `<span class="tag">${tag}</span>`)
+        .join("");
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === filteredEvents.length - 1;
+    }
+
+    function moveCard(step) {
+      const next = currentIndex + step;
+      if (next >= 0 && next < filteredEvents.length) {
+        currentIndex = next;
+        renderCard();
+      }
+    }
+
+    prevBtn.addEventListener("click", () => moveCard(-1));
+    nextBtn.addEventListener("click", () => moveCard(1));
+
+    // 키보드 좌우 화살표 지원
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") moveCard(-1);
+      if (e.key === "ArrowRight") moveCard(1);
+    });
+
+    // 모바일 스와이프 지원
+    let touchStartX = 0;
+    cardStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+    cardStage.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        moveCard(diff < 0 ? 1 : -1);
+      }
+    });
+
+    initFilters();
+    renderCard();
+  </script>
+</body>
+</html>
